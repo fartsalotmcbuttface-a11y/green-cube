@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mini Minecraft</title>
+  <style>body { margin: 0; }</style>
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+<script>
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+
+const renderer = new THREE.WebGLRenderer();
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+// Block
+const geometry = new THREE.BoxGeometry();
+const material = new THREE.MeshBasicMaterial({ color: 0x00ff00 });
+const cube = new THREE.Mesh(geometry, material);
+scene.add(cube);
+
+// Camera start position
+camera.position.set(0, 1, 5);
+
+// Movement tracking
+const keys = {};
+document.addEventListener("keydown", (e) => keys[e.code] = true);
+document.addEventListener("keyup", (e) => keys[e.code] = false);
+
+// Movement speed
+const speed = 0.1;
+
+function moveCamera() {
+  // Forward / Backward
+  if (keys["KeyW"]) camera.position.z -= speed;
+  if (keys["KeyS"]) camera.position.z += speed;
+
+  // Left / Right
+  if (keys["KeyA"]) camera.position.x -= speed;
+  if (keys["KeyD"]) camera.position.x += speed;
+
+  // Up / Down
+  if (keys["Space"]) camera.position.y += speed;
+  if (keys["ShiftLeft"]) camera.position.y -= speed;
+}
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  moveCamera();
+
+  renderer.render(scene, camera);
+}
+animate();
+</script>
+</body>
+</html>
